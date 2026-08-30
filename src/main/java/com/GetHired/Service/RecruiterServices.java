@@ -16,7 +16,7 @@ public class RecruiterServices {
         recruiterDAO.save(recruiter);
     }
 
-    public Recruiter getById(int id){
+        public Optional<Recruiter> getById(int id){
         return recruiterDAO.findById(id);
     }
 
