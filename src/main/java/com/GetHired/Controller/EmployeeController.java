@@ -15,8 +15,11 @@ import java.util.Optional;
 @RequestMapping("/employee")
 public class EmployeeController {
 
-    @Autowired
+        @Autowired
     private EmployeeServices employeeServices;
+
+    @Autowired
+    private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
     @PostMapping("/add")
     public void add(@RequestBody Employee employee){
@@ -34,9 +37,9 @@ public class EmployeeController {
                         .body(Map.of("error", "Email and password cannot be empty."));
             }
 
-            Optional<Employee> employee = employeeServices.findByEmail(email);
+                        Optional<Employee> employee = employeeServices.findByEmail(email);
 
-            if (employee.isPresent() && employee.get().getPassword().equals(password)) {
+            if (employee.isPresent() && employee.get().getPassword() != null && passwordEncoder.matches(password, employee.get().getPassword())) {
                 // Store email in session
                 session.setAttribute("loggedInEmail", email);
 
@@ -59,16 +62,21 @@ public class EmployeeController {
         }
     }
 
-    @GetMapping("/profile")
-    public Employee getProfile(HttpSession session) {
+        @GetMapping("/profile")
+    public ResponseEntity<?> getProfile(HttpSession session) {
         // Get logged-in user's email from session
         String email = (String) session.getAttribute("loggedInEmail");
 
         if (email == null) {
-            throw new RuntimeException("User not logged in");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "User not logged in"));
         }
 
         Optional<Employee> employeeOpt = employeeServices.findByEmail(email);
-        return employeeOpt.orElseThrow(() -> new RuntimeException("Employee not found"));
+        if (employeeOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Employee not found"));
+        }
+        return ResponseEntity.ok(employeeOpt.get());
     }
 }
