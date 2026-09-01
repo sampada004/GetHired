@@ -16,8 +16,8 @@ public class RecruiterServices {
         recruiterDAO.save(recruiter);
     }
 
-    public Recruiter getById(int id){
-        return recruiterDAO.findById(id);
+    public Optional<Recruiter> getById(int id){
+        return Optional.ofNullable(recruiterDAO.findById(id));
     }
 
     public Optional<Recruiter> findByEmail(String email) {

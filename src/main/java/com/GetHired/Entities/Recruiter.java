@@ -3,32 +3,36 @@ package com.GetHired.Entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="recruiter")
-public class Recruiter {
+@Table(name = "employee")
+public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    private String company_name;
     private String email;
-    private String password;
+    private String degree;
+    private int passout_year;
+    private String skills;
+    private String resume_link;
 
-    public Recruiter(){}
+    public Employee(){}
 
-    public Recruiter(String company_name, String email, Long id, String name, String password) {
-        this.company_name = company_name;
+    public Employee(String degree, String email, Long id, String name, int passout_year, String resume_link, String skills) {
+        this.degree = degree;
         this.email = email;
         this.id = id;
         this.name = name;
-        this.password = password;
+        this.passout_year = passout_year;
+        this.resume_link = resume_link;
+        this.skills = skills;
     }
 
-    public String getCompany_name() {
-        return company_name;
+    public String getDegree() {
+        return degree;
     }
 
-    public void setCompany_name(String company_name) {
-        this.company_name = company_name;
+    public void setDegree(String degree) {
+        this.degree = degree;
     }
 
     public String getEmail() {
@@ -55,22 +59,40 @@ public class Recruiter {
         this.name = name;
     }
 
-    public String getPassword() {
-        return password;
+    public int getPassout_year() {
+        return passout_year;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPassout_year(int passout_year) {
+        this.passout_year = passout_year;
+    }
+
+    public String getResume_link() {
+        return resume_link;
+    }
+
+    public void setResume_link(String resume_link) {
+        this.resume_link = resume_link;
+    }
+
+    public String getSkills() {
+        return skills;
+    }
+
+    public void setSkills(String skills) {
+        this.skills = skills;
     }
 
     @Override
     public String toString() {
-        return "Recruiter{" +
-                "company_name='" + company_name + '\'' +
+        return "Employee{" +
+                "degree='" + degree + '\'' +
                 ", id=" + id +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
+                ", passout_year=" + passout_year +
+                ", skills='" + skills + '\'' +
+                ", resume_link='" + resume_link + '\'' +
                 '}';
     }
 }

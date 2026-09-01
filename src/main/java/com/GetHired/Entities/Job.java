@@ -1,79 +1,46 @@
 package com.GetHired.Entities;
 
 import jakarta.persistence.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "job")
-public class Job {
+@Table(name = "employee")
+public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String name;
+    private String email;
+    private String degree;
+    private int passout_year;
+    private String skills;
+    private String resume_link;
 
-    private String title;
+    public Employee(){}
 
-    @Lob
-    private String description;
-
-    private String location;
-
-    private String salary;
-
-    private String company;
-
-    @Column(name = "apply_before")
-    private LocalDate applyBefore;
-
-    @ManyToOne
-    @JoinColumn(name = "recruiter_id", referencedColumnName = "id", nullable = true) // foreign key
-    private Recruiter recruiter;
-
-    @Column(name = "posted_date")
-    private LocalDateTime postedDate;
-
-    @PrePersist
-    public void setPostedDate() {
-        this.postedDate = LocalDateTime.now();
-    }
-
-    @Column(name = "required_skills") // 👈 corrected column name
-    private String requiredSkills;
-
-    public Job() {}
-
-    // constructor without recruiter for now
-    public Job(LocalDate applyBefore, String description, Long id, String location,
-               LocalDateTime postedDate, Recruiter recruiter, String requiredSkills,
-               String salary, String title, String company) {
-        this.applyBefore = applyBefore;
-        this.description = description;
+    public Employee(String degree, String email, Long id, String name, int passout_year, String resume_link, String skills) {
+        this.degree = degree;
+        this.email = email;
         this.id = id;
-        this.location = location;
-        this.postedDate = postedDate;
-        this.recruiter = recruiter;
-        this.requiredSkills = requiredSkills;
-        this.salary = salary;
-        this.title = title;
-        this.company = company;
+        this.name = name;
+        this.passout_year = passout_year;
+        this.resume_link = resume_link;
+        this.skills = skills;
     }
 
-    // Getters & Setters
-
-    public LocalDate getApplyBefore() {
-        return applyBefore;
+    public String getDegree() {
+        return degree;
     }
 
-    public void setApplyBefore(LocalDate applyBefore) {
-        this.applyBefore = applyBefore;
+    public void setDegree(String degree) {
+        this.degree = degree;
     }
 
-    public String getDescription() {
-        return description;
+    public String getEmail() {
+        return email;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public Long getId() {
@@ -84,75 +51,48 @@ public class Job {
         this.id = id;
     }
 
-    public String getLocation() {
-        return location;
+    public String getName() {
+        return name;
     }
 
-    public void setLocation(String location) {
-        this.location = location;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public LocalDateTime getPostedDate() {
-        return postedDate;
+    public int getPassout_year() {
+        return passout_year;
     }
 
-    public void setPostedDate(LocalDateTime postedDate) {
-        this.postedDate = postedDate;
+    public void setPassout_year(int passout_year) {
+        this.passout_year = passout_year;
     }
 
-    public Recruiter getRecruiter() {
-        return recruiter;
+    public String getResume_link() {
+        return resume_link;
     }
 
-    public void setRecruiter(Recruiter recruiter) {
-        this.recruiter = recruiter;
+    public void setResume_link(String resume_link) {
+        this.resume_link = resume_link;
     }
 
-    public String getSalary() {
-        return salary;
+    public String getSkills() {
+        return skills;
     }
 
-    public void setSalary(String salary) {
-        this.salary = salary;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getRequiredSkills() {
-        return requiredSkills;
-    }
-
-    public void setRequiredSkills(String requiredSkills) {
-        this.requiredSkills = requiredSkills;
-    }
-
-    public String getCompany() {
-        return company;
-    }
-
-    public void setCompany(String company) {
-        this.company = company;
+    public void setSkills(String skills) {
+        this.skills = skills;
     }
 
     @Override
     public String toString() {
-        return "Job{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", description='" + description + '\'' +
-                ", location='" + location + '\'' +
-                ", salary='" + salary + '\'' +
-                ", company='" + company + '\'' +
-                ", applyBefore=" + applyBefore +
-                ", recruiter=" + (recruiter != null ? recruiter.getId() : null) +
-                ", postedDate=" + postedDate +
-                ", requiredSkills='" + requiredSkills + '\'' +
+        return "Employee{" +
+                "degree='" + degree + '\'' +
+                ", id=" + id +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", passout_year=" + passout_year +
+                ", skills='" + skills + '\'' +
+                ", resume_link='" + resume_link + '\'' +
                 '}';
     }
 }

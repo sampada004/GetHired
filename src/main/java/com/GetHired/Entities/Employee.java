@@ -10,7 +10,6 @@ public class Employee {
     private Long id;
     private String name;
     private String email;
-    private String password;
     private String degree;
     private int passout_year;
     private String skills;
@@ -18,13 +17,12 @@ public class Employee {
 
     public Employee(){}
 
-    public Employee(String degree, String email, Long id, String name, int passout_year, String password, String resume_link, String skills) {
+    public Employee(String degree, String email, Long id, String name, int passout_year, String resume_link, String skills) {
         this.degree = degree;
         this.email = email;
         this.id = id;
         this.name = name;
         this.passout_year = passout_year;
-        this.password = password;
         this.resume_link = resume_link;
         this.skills = skills;
     }
@@ -69,14 +67,6 @@ public class Employee {
         this.passout_year = passout_year;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
     public String getResume_link() {
         return resume_link;
     }
@@ -100,7 +90,6 @@ public class Employee {
                 ", id=" + id +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
                 ", passout_year=" + passout_year +
                 ", skills='" + skills + '\'' +
                 ", resume_link='" + resume_link + '\'' +

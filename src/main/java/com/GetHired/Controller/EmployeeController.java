@@ -36,7 +36,7 @@ public class EmployeeController {
 
             Optional<Employee> employee = employeeServices.findByEmail(email);
 
-            if (employee.isPresent() && employee.get().getPassword().equals(password)) {
+            if (employee.isPresent() && org.springframework.security.crypto.bcrypt.BCrypt.checkpw(password, employee.get().getPassword())) {
                 // Store email in session
                 session.setAttribute("loggedInEmail", email);
 

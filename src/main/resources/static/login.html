@@ -1,56 +1,98 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Login — GetHired</title>
-<link rel="stylesheet" href="/styles.css"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-<nav class="nav"><div class="inner">
-  <div class="brand">GET HIRED</div>
-  <div class="menu"><a href="/">Home</a>
- </div>
-</div></nav>
+package com.GetHired.Entities;
 
-<div class="container">
-  <div class="card" style="width:min(480px,95vw);margin:auto;margin-top:40px;">
-    <h2>Login</h2>
-    <div style="display:flex;gap:12px;margin:10px 0">
-      <label><input type="radio" name="role" value="employee" checked/> Employee</label>
-      <label><input type="radio" name="role" value="recruiter"/> Recruiter</label>
-    </div>
-    <form id="loginForm">
-      <div class="field"><label>Email</label><input id="email" type="email" required/></div>
-      <div class="field"><label>Password</label><input id="password" type="password" required/>
-        <i class="fa-solid fa-eye" id="togglePassword"></i>
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "employee")
+public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String email;
+    private String degree;
+    private int passout_year;
+    private String skills;
+    private String resume_link;
 
+    public Employee(){}
 
+    public Employee(String degree, String email, Long id, String name, int passout_year, String resume_link, String skills) {
+        this.degree = degree;
+        this.email = email;
+        this.id = id;
+        this.name = name;
+        this.passout_year = passout_year;
+        this.resume_link = resume_link;
+        this.skills = skills;
+    }
 
-      </div>
+    public String getDegree() {
+        return degree;
+    }
 
-      <button class="primary" type="submit">Login</button>
+    public void setDegree(String degree) {
+        this.degree = degree;
+    }
 
-    </form>
+    public String getEmail() {
+        return email;
+    }
 
-  </div>
-</div>
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-<script>
-  const togglePassword = document.querySelector("#togglePassword");
-    const password = document.querySelector("#password");
+    public Long getId() {
+        return id;
+    }
 
-    togglePassword.addEventListener("click", function () {
-      // toggle the type attribute
-      const type = password.getAttribute("type") === "password" ? "text" : "password";
-      password.setAttribute("type", type);
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-      // toggle the eye / eye-slash icon
-      this.classList.toggle("fa-eye");
-      this.classList.toggle("fa-eye-slash");
-    });
-</script>
+    public String getName() {
+        return name;
+    }
 
+    public void setName(String name) {
+        this.name = name;
+    }
 
-<script src="/app.js"></script>
-</body></html>
+    public int getPassout_year() {
+        return passout_year;
+    }
+
+    public void setPassout_year(int passout_year) {
+        this.passout_year = passout_year;
+    }
+
+    public String getResume_link() {
+        return resume_link;
+    }
+
+    public void setResume_link(String resume_link) {
+        this.resume_link = resume_link;
+    }
+
+    public String getSkills() {
+        return skills;
+    }
+
+    public void setSkills(String skills) {
+        this.skills = skills;
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "degree='" + degree + '\'' +
+                ", id=" + id +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", passout_year=" + passout_year +
+                ", skills='" + skills + '\'' +
+                ", resume_link='" + resume_link + '\'' +
+                '}';
+    }
+}
